@@ -1,0 +1,86 @@
+DB -> Collections -> Documents
+
+mongod --version --> check mongodb version
+
+mongosh --> mongodb shell
+
+------- DATABASE AND COLLECTIONS RELATED COMMANDS -----------------
+
+show dbs --> show all advailable dbs
+
+use <db_name> --> switch to that db
+
+show collections --> show all available collections in the db
+
+db.createCollection(<collection_name>)
+
+
+--------- INSERTION COMMANDS -----------------
+
+db.<collection_name>.insertOne(<obj>) --> use to insert single documents in the collection
+
+db.<collection_name>.insertMany({key: value}, {key: value}, ...) -> insert multiple documents
+
+---------- UPDATE COMMANDS -------------
+
+db.<collection_name>.updateOne(<obj>) --> use to update an existed entry in the collection
+syntax => {$set : {key: new_value}}
+
+------------- DELETE COMMANDS ------------
+
+db.<collection_name>.deleteOne(<obj>/obj_id) --> delete a data form the collection matching key value
+
+db.<collection_name>.deleteMany(<obj>/obj_id) --> delete multiple documents form the collection matching key value
+
+db.<collection_name>.drop() --> delete one collection
+
+db.dropDatabase() --> delete entire data base
+
+-------------------- READ/SHOW DATA -------------------------------------------
+
+db.<collection_name>.countDocuments() / db.<collection_name>.count() --> count the no of total documents(data)
+
+db.<collection_name>.find() --> find data in the collection "()" -> all data, "({key: value})" -> specific data
+
+db.<collection_name>.find({}, {key: 0/1}) => 0 == Show detail -> no / 1 == show detail -> yes 
+
+db.<collection_name>.find({}).sort({key: 1/-1}) --> 1 == accending / -1 == decending based on the key.
+
+db.<collection_name>.find({}).limit(N); --> will give you N no of entries
+
+db.<collection_name>.find({}).skip(N); --> skip first N documents
+
+-------------- OPERATORS -----------------
+
+$eq     = equal (==, ===) 
+$ne     = not equal (!=, !==)
+$gt     = greater than (>)
+$gte    = greater than or equal (>=)
+$lt     = less than (<)
+$lte    = less than or equal(<=)
+$in     = in
+$nin    = not in
+$and    = logical and
+$or     = logical or
+$not    = logical not
+$nor    = logical nor
+$exists = check whether a specified field exists in any document or not.
+$type   = selects document if a field is of the specified type.
+$unset  = completely remove a specified field or fields from a document.
+$set    = set/update a specified field or fields from a document
+
+db.<collection_name>.find({key : {$ne : value}}); --> return all except the data with value given.
+
+db.emp.find({ salary :{ $lt : num}})
+db.emp.find({ salary :{ $gt : num}})
+
+db.emp.find({ salary : { $gt : 25000, $lt: 50000}})
+db.emp.find({ salary : { $gt : 25000, $lt: 70000}, name : 'Anil'})
+
+db.emp.updateOne({ key : "value"},{$unset : { anyField : ""}})
+
+db.emp.updateMany({},{$rename : {"oldValue" : "newValue"}})
+
+db.emp.deleteMany({ anyValue : {$exists : true }})
+
+db.emp.find({ salary : { $gt : 25000, $lt: 70000}, name : 'Anil'},{_id:0})
